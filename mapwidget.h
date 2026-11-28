@@ -2,6 +2,7 @@
 #define MAPWIDGET_H
 
 #include <QObject>
+#include <QCoreApplication>
 #include <marble/MarbleWidget.h>
 #include <marble/GeoDataDocument.h>
 #include <marble/GeoDataLineString.h>
@@ -27,8 +28,8 @@ public:
 private:
 
     //QString offline_path = QCoreApplication::applicationDirPath() + "/marbledata";
-    QString offline_path = "C:/Users/frank/Documents/CanSat27/TerraCan_MissionControl/marble/data";
-    QString plugins_path = "C:/Users/frank/Documents/CanSat27/TerraCan_MissionControl/marble/plugins";
+    QString offline_path = QCoreApplication::applicationDirPath() + "/marble/data";
+    QString plugins_path = QCoreApplication::applicationDirPath() + "/marble/plugins";
 signals:
 };
 
