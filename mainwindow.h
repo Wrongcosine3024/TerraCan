@@ -11,6 +11,7 @@
 #include <QTimer>
 #include <cmath>
 #include <QPointer>
+#include "chart2d.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -64,6 +65,7 @@ private:
     std::vector<Output> simOutput;
     MapWidget *map_widget_class;
     Chart3D *wykres;
+    chart2d *wykres2D;
     QTimer *autoModeTimeout;
     QPointer<simwindow> sim_console;
 };

@@ -32,9 +32,14 @@ MainWindow::MainWindow(QWidget *parent)
     map_widget_class->map_widget->centerOn(19.93, 50.06);
     map_widget_class->map_widget->setZoom(2500);
 
-    //chart init
+    //3D chart init
     wykres = new Chart3D;
     ui->wykres3D_layout->addWidget(wykres->getWidget());
+
+    //2D chart init
+    wykres2D = new chart2d;
+    ui->wykres2d_layout->addWidget(wykres2D->plot_temp);
+    ui->wykres2d_layout->addWidget(wykres2D->plot_press);
 
     //auto mode setup
     autoModeTimeout = new QTimer(this);
@@ -138,6 +143,9 @@ void MainWindow::refreshUI(const TELEMETRY &telemetria){
     ui->temperature->setText(QString::number(telemetria.temperature));
     ui->latitude->setText(QString::number(telemetria.GPS_lat));
     ui->longitude->setText(QString::number(telemetria.GPS_long));
+
+    //update wykresow 2D
+    wykres2D->addData(telemetria);
 }
 
 void MainWindow::on_refresh_clicked()

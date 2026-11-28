@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(TerraCan_MissionControl LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets LinguistTools SerialPort Location Quick Concurrent DataVisualization)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets LinguistTools SerialPort Location Quick Concurrent DataVisualization PrintSupport)
 
 qt_standard_project_setup()
 
@@ -28,6 +28,8 @@ qt_add_executable(TerraCan_MissionControl
     chart3d.h chart3d.cpp
     mapwidget.h mapwidget.cpp
     simwindow.h simwindow.cpp simwindow.ui
+    qcustomplot/qcustomplot.cpp qcustomplot/qcustomplot.h
+    chart2d.h chart2d.cpp
 
 
 )
@@ -35,8 +37,11 @@ qt_add_executable(TerraCan_MissionControl
 target_include_directories(TerraCan_MissionControl PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/physics
     ${CMAKE_CURRENT_SOURCE_DIR}/comhandler
+    ${CMAKE_CURRENT_SOURCE_DIR}/qcustomplot
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
+
+set_source_files_properties(qcustomplot/qcustomplot.cpp PROPERTIES COMPILE_FLAGS "-Wa,-mbig-obj")
 
 # Marble lib
 
@@ -85,6 +90,7 @@ target_link_libraries(TerraCan_MissionControl
         Qt6::Location
         Qt6::Concurrent
         Qt6::DataVisualization
+        Qt6::PrintSupport
 )
 
 install(TARGETS TerraCan_MissionControl

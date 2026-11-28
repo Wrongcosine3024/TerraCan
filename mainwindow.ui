@@ -125,7 +125,7 @@
                   <enum>QTabWidget::TabShape::Rounded</enum>
                  </property>
                  <property name="currentIndex">
-                  <number>1</number>
+                  <number>0</number>
                  </property>
                  <widget class="QWidget" name="Telemetria">
                   <attribute name="title">
@@ -183,6 +183,39 @@
                        </widget>
                       </item>
                       <item>
+                       <widget class="QFrame" name="frame_2">
+                        <property name="frameShape">
+                         <enum>QFrame::Shape::Box</enum>
+                        </property>
+                        <property name="frameShadow">
+                         <enum>QFrame::Shadow::Raised</enum>
+                        </property>
+                        <layout class="QHBoxLayout" name="horizontalLayout_3">
+                         <item>
+                          <widget class="QLabel" name="label_3">
+                           <property name="text">
+                            <string>RSSI</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QLabel" name="label_4">
+                           <property name="text">
+                            <string>PacketCounter</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QLabel" name="label_5">
+                           <property name="text">
+                            <string>SNR</string>
+                           </property>
+                          </widget>
+                         </item>
+                        </layout>
+                       </widget>
+                      </item>
+                      <item>
                        <widget class="QFrame" name="primary_container">
                         <property name="frameShape">
                          <enum>QFrame::Shape::Box</enum>
@@ -191,10 +224,10 @@
                          <enum>QFrame::Shadow::Raised</enum>
                         </property>
                         <layout class="QGridLayout" name="gridLayout">
-                         <item row="0" column="0">
-                          <widget class="QLabel" name="nochange_3">
+                         <item row="1" column="1">
+                          <widget class="QLabel" name="pressure">
                            <property name="text">
-                            <string>Temperatura:</string>
+                            <string>-</string>
                            </property>
                           </widget>
                          </item>
@@ -212,10 +245,10 @@
                            </property>
                           </widget>
                          </item>
-                         <item row="1" column="1">
-                          <widget class="QLabel" name="pressure">
+                         <item row="0" column="0">
+                          <widget class="QLabel" name="nochange_3">
                            <property name="text">
-                            <string>-</string>
+                            <string>Temperatura:</string>
                            </property>
                           </widget>
                          </item>
@@ -930,24 +963,7 @@
                 <number>0</number>
                </property>
                <item>
-                <widget class="QScrollArea" name="scrollArea_2">
-                 <property name="verticalScrollBarPolicy">
-                  <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
-                 </property>
-                 <property name="widgetResizable">
-                  <bool>true</bool>
-                 </property>
-                 <widget class="QWidget" name="scrollAreaWidgetContents_2">
-                  <property name="geometry">
-                   <rect>
-                    <x>0</x>
-                    <y>0</y>
-                    <width>609</width>
-                    <height>172</height>
-                   </rect>
-                  </property>
-                 </widget>
-                </widget>
+                <layout class="QVBoxLayout" name="wykres2d_layout"/>
                </item>
               </layout>
              </widget>
