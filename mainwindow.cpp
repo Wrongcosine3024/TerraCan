@@ -420,3 +420,18 @@ void MainWindow::stopCsv()
         csvFile.close();
     }
 }
+void MainWindow::on_checkBox_stateChanged(int arg1)
+{
+    if(arg1){
+        wykres2D->auto_scale = 1;
+    }else{
+        wykres2D->auto_scale = 0;
+    }
+}
+
+void MainWindow::on_pushButton_2_clicked()
+{
+    QScrollBar *scrollBar = ui->konsola->verticalScrollBar();
+    scrollBar->setValue(scrollBar->maximum());
+}
+

@@ -13,9 +13,10 @@ public:
     QCustomPlot *plot_temp;
     QCustomPlot *plot_press;
     void addData(TELEMETRY telemetria);
+    bool auto_scale = 0;
 private:
     int iterator = 0;
-
+    int osx;
 signals:
 };
 

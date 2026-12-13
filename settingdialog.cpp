@@ -15,6 +15,8 @@ SettingDialog::SettingDialog(QWidget *parent)
     ui->dzielnik->setValue(ustawienia.value("TerraCan/dzielnik", 100).toInt());
     ui->logCount->setValue(ustawienia.value("TerraCan/logcount", 100000).toInt());
     ui->chute->setValue(ustawienia.value("TerraCan/chute",0).toFloat());
+    ui->osx_autoprzewijanie->setValue(ustawienia.value("TerraCan/osx",50).toInt());
+
 }
 
 SettingDialog::~SettingDialog()
@@ -32,5 +34,6 @@ void SettingDialog::on_buttonBox_accepted()
     ustawienia.setValue("TerraCan/dzielnik", ui->dzielnik->value());
     ustawienia.setValue("TerraCan/logcount", ui->logCount->value());
     ustawienia.setValue("TerraCan/chute", ui->chute->value());
+    ustawienia.setValue("TerraCan/osx", ui->osx_autoprzewijanie->value());
 }
 
