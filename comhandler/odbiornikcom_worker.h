@@ -20,6 +20,7 @@ signals:
     void newData(TELEMETRY telemetria);
     void spodlaczCom(const QString &portname);
     void connResult(bool result, QString result_string);
+    void portError(bool status, QString error);
     void srozlaczCom();
 };
 

@@ -4,6 +4,8 @@
 #include <QObject>
 #include <QtSerialPort/QSerialPort>
 #include <QSerialPortInfo>
+#include <qdir.h>
+#include <qtimer.h>
 #include "tctelemetry.h"
 
 class OdbiornikCom : public QObject
@@ -24,9 +26,13 @@ public slots:
 private:
     QByteArray daneCOM;
     QString podlaczonyCOM;
+    QFile plikRaw;
+private slots:
+    void handlePortError(QSerialPort::SerialPortError error);
 signals:
     void parsedData(TELEMETRY telemetria);
     void connResult(bool result, QString result_string);
+    void portError(bool status, const QString &errormsg);
 };
 
 #endif // ODBIORNIKCOM_H

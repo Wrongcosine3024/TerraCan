@@ -24,6 +24,9 @@ MainWindow::MainWindow(QWidget *parent)
     comWorker = new OdbiornikWorker(this);
     connect(comWorker, &OdbiornikWorker::newData, this, &MainWindow::refreshUI);
     connect(comWorker, &OdbiornikWorker::connResult, this, &MainWindow::connResult);
+    //connect(comWorker, &OdbiornikWorker::portError, this, &MainWindow::portError);
+    connect(comWorker, &OdbiornikWorker::portError, this, &MainWindow::connResult);
+    connect(comWorker, &OdbiornikWorker::newData, this, &MainWindow::savetoCsv);
     comlistrefresh();
 
     //map init
@@ -68,6 +71,10 @@ void MainWindow::on_com_list_itemClicked(QListWidgetItem *item)     //wybór por
     ui->port_label->setText(selectedCOM);
 }
 
+// void MainWindow::portError(QString error){
+//     QString timestamp = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss.zzz");
+//     ui->konsola->appendPlainText("(LOG) " + timestamp +": " + error);
+// };
 
 void MainWindow::on_COM_connect_toggled(bool checked)               // łączenie z portem com
 {
@@ -100,6 +107,8 @@ void MainWindow::connResult(bool result, QString result_string){
         ui->COM_connect->setEnabled(true);
         ui->COM_connect->blockSignals(false);
         ui->com_list->setDisabled(1);
+        startCsv();
+        ui->COM_status_label->setText(ui->port_label->text());
         comStatus = 1;
     } else {
         QString timestamp = QDateTime::currentDateTime().toString("yyyy-MM-dd HH:mm:ss.zzz");
@@ -111,6 +120,8 @@ void MainWindow::connResult(bool result, QString result_string){
         ui->COM_connect->blockSignals(false);
         ui->COM_connect->setText("POŁĄCZ");
         ui->com_list->setDisabled(0);
+        MainWindow::stopCsv();
+        ui->COM_status_label->setText("nie podłączono");
         comStatus = 0;
     }
 }
@@ -135,6 +146,15 @@ void MainWindow::refreshUI(const TELEMETRY &telemetria){
     switch (telemetria.state) {
     case 0:
         ui->state->setText("PRELAUNCH");
+        break;
+    case 1:
+        ui->state->setText("ASCENT");
+        break;
+    case 2:
+        ui->state->setText("MISSION");
+        break;
+    case 3:
+        ui->state->setText("BEACON");
         break;
     default:
         break;
@@ -353,3 +373,50 @@ void MainWindow::on_new_window_toggled(bool checked)
     }
 }
 
+void MainWindow::savetoCsv(const TELEMETRY &dane){
+    if (!csvFile.isOpen()) {
+        return;
+    }
+
+    QString timestamp = QDateTime::currentDateTime().toString("HH:mm:ss.zzz");
+
+    csvStream << timestamp << ";" << dane.timestamp << ";" << dane.SEQ << ";" << QString::number(dane.GPS_alt, 'g') << ";" << QString::number(dane.temperature, 'g') << ";" << QString::number(dane.pressure, 'g') << Qt::endl;
+}
+
+void MainWindow::startCsv()
+{
+    if (csvFile.isOpen()) {
+        MainWindow::stopCsv();
+    }
+
+    QString sciezkaFolderu = QCoreApplication::applicationDirPath() + "/telemetry_data/parsed";
+    QDir dir;
+    if (!dir.mkpath(sciezkaFolderu)) {
+        qDebug() << "Nie udało się utworzyć katalogu CSV";
+        return;
+    }
+
+    QString nazwaPliku = sciezkaFolderu + "/telemetry_"
+                         + QDateTime::currentDateTime().toString("yyyyMMdd_HHmmss") + ".csv";
+
+    csvFile.setFileName(nazwaPliku);
+    // WriteOnly + Text (konwersja \n -> \r\n na Windowsie) + Unbuffered (brak bufora QFile)
+    if (csvFile.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Unbuffered)) {
+        csvStream.setDevice(&csvFile);
+
+        // naglowek kolumn
+        csvStream << "Timestamp_PC;Czas_Lotu_ms;Pakiet;Wysokosc_m;Temperatura_C;Cisnienie_hPa" << Qt::endl;
+
+    } else {
+        qDebug() << "Błąd otwarcia pliku CSV:" << csvFile.errorString();
+    }
+}
+
+void MainWindow::stopCsv()
+{
+    if (csvFile.isOpen()) {
+        csvStream.flush();
+        csvFile.flush();
+        csvFile.close();
+    }
+}

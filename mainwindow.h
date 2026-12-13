@@ -52,9 +52,12 @@ private slots:
     void on_powrot_clicked();
 
     void autoMode();
+
     void on_auto_mode_toggled(bool checked);
 
     void on_new_window_toggled(bool checked);
+
+    void savetoCsv(const TELEMETRY &dane);
 
 private:
     Ui::MainWindow *ui;
@@ -68,5 +71,9 @@ private:
     chart2d *wykres2D;
     QTimer *autoModeTimeout;
     QPointer<simwindow> sim_console;
+    QFile csvFile;
+    QTextStream csvStream;
+    void startCsv();
+    void stopCsv();
 };
 #endif // MAINWINDOW_H

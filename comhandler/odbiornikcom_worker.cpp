@@ -9,6 +9,8 @@ OdbiornikWorker::OdbiornikWorker(QObject *parent){
     connect(radio, &OdbiornikCom::connResult, this, &OdbiornikWorker::connResult);
     connect(this, &OdbiornikWorker::srozlaczCom, radio, &OdbiornikCom::rozlaczCom);
     connect(watek, &QThread::finished, radio, &QObject::deleteLater);
+    connect(radio, &OdbiornikCom::portError, this, &OdbiornikWorker::portError);
+
     watek->start();
 }
 
